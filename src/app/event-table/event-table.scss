@@ -30,19 +30,26 @@
         display: flex;
         flex-direction: column;
         min-width: 7.5rem;
-        height: calc(100vh - 3.125rem);
-        overflow: auto;
 
         .time {
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 0 .5rem;
-            min-height: var(--timeHight);
+            flex: 1;
             border-bottom: 1px solid #ccc;
-            flex-shrink: 0;
+
+            &.blank {
+                min-height: 40px;
+            }
 
         }
+    }
+
+    .sroll_area {
+        height: calc(100vh - 7.5rem);
+        overflow: auto;
+
     }
 
 }
@@ -50,8 +57,7 @@
 .event_container {
     display: flex;
     flex-direction: column;
-    width: calc(100vw - 120px);
-    overflow-x: auto;
+    flex: 1;
 
     .vanue_wrapper {
         display: grid;
@@ -82,10 +88,9 @@
     .event_wrapper {
         display: grid;
         grid-template-columns: repeat(var(--vanueLength), 1fr);
-        grid-template-rows: repeat(var(--timeLength), 40px);
-
+        grid-template-rows: repeat(var(--timeLength), 1fr);
         background: #efefef;
-        height: 22.5rem;
+        height: calc(100vh - 7.5rem);
         overflow: auto;
 
         .event {
@@ -100,8 +105,8 @@
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
             // grid-row: var(--startTime) / span calc(var(--endTime));
             grid-row-start: var(--startTime);
-            grid-row-end: span var(--endTime);
-            grid-column: var(--vanueFrom) / span calc(var(--vanueTo) ) ;
+            grid-row-end:  calc(var(--endTime) + 1);
+            grid-column: var(--vanueFrom) / span calc(var(--vanueTo));
             z-index: var(--eventId);
             opacity: .6;
             font-weight: 600;
@@ -116,7 +121,6 @@
 
             &.event2 {
                 background: green;
-
 
             }
 
