@@ -1,0 +1,54 @@
+<div class="table_container">
+    <div class="week_wrapper">
+        <mat-tab-group animationDuration="0ms">
+            @for (tab of weeks; track tab.id) {
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    <div class="title_wrapper">
+                        <span class="day">{{tab.day}}</span>
+                        <span class="day">{{tab.date}}</span>
+                    </div>
+                </ng-template>
+                <div class="event_and_time_container" 
+                [style.--timeLength]="times.length"
+                [style.--vanueLength]="vanues.length"
+                >
+                    <div class="time_wrapper">
+                        <span class="time"></span>
+                        <div class="sroll_area" >
+                            @for (time of times; track $index) {
+                            <span class="time">{{time.value.toString().split(".").join(":")}}</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="event_container">
+                        <div class="vanue_wrapper">
+                            @for (vanue of vanues; track $index) {
+                            <div class="vanue">Vanue {{vanue.id}}</div>
+                            }
+                        </div>
+                        <div class="event_wrapper">
+                            @for (event of events; track event.id) {
+
+                            <div class="event event{{event.id}}"
+                            [style.--vanueFrom]="event.vanueFrom"
+                            [style.--vanueTo]="event.vanueTo"
+                            [style.--eventId]="event.id"
+                                [style.--startTime]="getTimeId(event.startTime)"
+                                [style.--endTime]="getTimeId(event.endTime)">
+                                <span class="event_time"> {{event.startTime}} - {{event.endTime}}</span>
+                                <span class="event_name">{{event.name}}</span>
+                            </div>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+
+            </mat-tab>
+            }
+        </mat-tab-group>
+    </div>
+
+
+</div>
